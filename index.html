@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Vàng Exp Boom Việt — Chạy Nền 100%, Đa Tab Siêu Mượt</title>
+  <meta name="description" content="Auto Vàng Exp Boom Việt (BoomKfg) — Chạy nền 100% không chiếm chuột phím, hỗ trợ đa tab, tự mua & cài vật phẩm, thống kê Vàng/h & Vàng/ngày, tự cập nhật khi game update." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-soft: #0d1424;
+      --card: rgba(17, 25, 45, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-2: #6366f1;
+      --gold: #fbbf24;
+      --green: #34d399;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(800px 500px at 85% 0%, rgba(99, 102, 241, 0.18), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display: grid; place-items: center; font-size: 1.15rem;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+    }
+    .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 12px; font-weight: 700; font-size: 0.94rem;
+      border: 1px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; box-shadow: 0 8px 28px rgba(56, 189, 248, 0.28);
+    }
+    .btn-primary:hover { box-shadow: 0 12px 34px rgba(56, 189, 248, 0.42); }
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #0b1120; box-shadow: 0 8px 26px rgba(251, 191, 36, 0.28);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border); color: var(--text);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(148, 163, 184, 0.35); }
+    .btn-sm { padding: 8px 14px; font-size: 0.86rem; border-radius: 10px; }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc; font-size: 0.84rem; font-weight: 600; margin-bottom: 20px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.025em; margin-bottom: 18px;
+    }
+    .grad {
+      background: linear-gradient(135deg, #fde047 0%, #38bdf8 55%, #818cf8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub {
+      max-width: 720px; margin: 0 auto 32px; color: var(--muted); font-size: 1.06rem;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 36px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      max-width: 880px; margin: 0 auto;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 14px;
+    }
+    .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--gold); }
+    .stat-label { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+    .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Feature Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.42); transform: translateY(-3px); }
+    .f-icon {
+      width: 44px; height: 44px; border-radius: 12px; margin-bottom: 14px;
+      display: grid; place-items: center; font-size: 1.3rem;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Editions / Pricing */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 920px; margin: 0 auto; }
+    .plan {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 30px; display: flex; flex-direction: column;
+    }
+    .plan.featured {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.1), rgba(17, 25, 45, 0.92));
+      box-shadow: 0 20px 50px rgba(56, 189, 248, 0.12);
+    }
+    .plan-tag {
+      position: absolute; top: -12px; right: 24px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0b1120;
+      font-size: 0.76rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+    }
+    .plan h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+    .plan-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .plan-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .chip {
+      font-size: 0.8rem; font-weight: 600; padding: 4px 10px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .plan ul { list-style: none; margin-bottom: 26px; flex: 1; }
+    .plan li {
+      display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem;
+      margin-bottom: 10px; color: #e2e8f0;
+    }
+    .plan li::before { content: "✓"; color: var(--green); font-weight: 800; flex-shrink: 0; }
+    .plan-actions { display: flex; flex-direction: column; gap: 10px; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 10px; font-weight: 800;
+      display: grid; place-items: center; margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff;
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details.faq {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px;
+    }
+    details.faq summary {
+      cursor: pointer; font-weight: 700; font-size: 0.96rem; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    details.faq summary::after { content: "+"; font-size: 1.25rem; color: var(--primary); }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin-top: 10px; color: var(--muted); font-size: 0.9rem; }
+
+    /* CTA Banner */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px; padding: 40px 28px; text-align: center;
+    }
+    .cta-box h2 { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 800; margin-bottom: 10px; }
+    .cta-box p { color: #cbd5e1; max-width: 600px; margin: 0 auto 24px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
+      color: var(--muted); font-size: 0.86rem;
+    }
+
+    /* Floating Zalo */
+    .zalo-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 18px; border-radius: 999px;
+      background: linear-gradient(135deg, #0068ff, #0ea5e9); color: #fff;
+      font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0, 104, 255, 0.45);
+    }
+    .zalo-float:hover { transform: translateY(-2px); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+      background: #0f172a; border: 1px solid var(--green); color: #ecfdf5;
+      padding: 10px 18px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all .25s; z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 880px) {
+      .nav-links { display: none; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .stats, .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .stats, .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon">💣</span>
+        <span>Auto Vàng Exp Boom Việt</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Tính năng</a>
+        <a href="#editions">Phiên bản &amp; Tải về</a>
+        <a href="#guide">Hướng dẫn</a>
+        <a href="#faq">Hỏi đáp</a>
+      </nav>
+      <a class="btn btn-gold btn-sm" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
+        Liên hệ báo giá
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">
+          <span class="dot"></span>
+          Hỗ trợ Boom Việt mới nhất · Tự động cập nhật khi game update
+        </div>
+        <h1>
+          <span class="grad">Auto Vàng Exp Boom Việt</span><br />
+          Chạy Nền 100% — Cày Đa Tab Siêu Mượt
+        </h1>
+        <p class="hero-sub">
+          Giải pháp auto cày Vàng &amp; Exp chuyên dụng cho Boom Việt (map Đấu trường KFG 6):
+          không chiếm chuột bàn phím, không cần nhận diện hình ảnh, tự mua &amp; cài vật phẩm,
+          thống kê Vàng/h &amp; Vàng/ngày trực quan theo từng cửa sổ.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/CuongMaiVPR/boomauto-release/releases/latest/download/BoomKfg.exe">
+            ⬇ Tải bản Multi (Nhiều Tab)
+          </a>
+          <a class="btn btn-outline" href="https://github.com/CuongMaiVPR/boomauto-release/releases/latest/download/BoomKfgStandard.exe">
+            ⬇ Tải bản Standard (1 Tab)
+          </a>
+          <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
+            💬 Liên hệ báo giá (Zalo)
+          </a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Chạy nền, không chiếm chuột/phím</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">~6.4s</div>
+            <div class="stat-label">Tốc độ trung bình mỗi trận KFG 6</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">Đa Tab</div>
+            <div class="stat-label">Treo nhiều cửa sổ &amp; xếp gọn y=0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">Auto Sync</div>
+            <div class="stat-label">Tự đồng bộ offset khi game update</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Tính năng nổi bật</h2>
+          <p>Được tối ưu cho treo máy 24/7 trên cả máy thật lẫn máy ảo VMware / VPS.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="f-icon">⚡</div>
+            <h3>Chạy nền 100%, không chiếm chuột phím</h3>
+            <p>Điều khiển trực tiếp tiến trình game — bạn vẫn làm việc, lướt web, xem phim thoải mái trong khi tool tự động cày Vàng &amp; Exp ở nền.</p>
+          </div>
+          <div class="card">
+            <div class="f-icon">💣</div>
+            <h3>Đặt bóng liên tục, hạ nhanh Đợt 1</h3>
+            <p>Cơ chế rải bóng liên tục 25ms kết hợp Nhân sâm, Khiên, Đinh và đồng hồ 1ms giúp phủ kín sân 7×5 cực đều ngay cả khi treo 6–10 tab cùng lúc.</p>
+          </div>
+          <div class="card">
+            <div class="f-icon">🛒</div>
+            <h3>Tự mua &amp; tự cài vào 6 ô đầu</h3>
+            <p>Tự kiểm tra túi đồ mỗi 20 trận, tự mua Nhân sâm, Khiên, Đinh, Khiên tự động khi xuống dưới ngưỡng và tự sắp xếp đúng vào 6 ô dùng trong trận.</p>
+          </div>
+          <div class="card">
+            <div class="f-icon">📊</div>
+            <h3>Thống kê Vàng/h &amp; Vàng/ngày</h3>
+            <p>Theo dõi số trận, vàng ước tính, tốc độ Vàng/giờ, Vàng/ngày và số vàng thực trong túi theo từng cửa sổ game cũng như tổng toàn bộ tab.</p>
+          </div>
+          <div class="card">
+            <div class="f-icon">🪟</div>
+            <h3>Xếp gọn cửa sổ (y=0) &amp; Tự gỡ kẹt</h3>
+            <p>Một bấm xếp tầng gọn toàn bộ cửa sổ Boom Việt sát mép trên trừ Taskbar; tự phục hồi lỗi lag tạm thời và tự gỡ kẹt phòng/sảnh khi treo đêm.</p>
+          </div>
+          <div class="card">
+            <div class="f-icon">☁️</div>
+            <h3>Tự cập nhật khi game update &amp; Chạy mượt VMware</h3>
+            <p>Tự tải cấu hình mới từ server khi Boom Việt ra phiên bản mới không cần tải lại file; tích hợp sẵn chứng chỉ SSL chạy mượt trên VMware &amp; Windows cũ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="editions">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Chọn phiên bản phù hợp</h2>
+          <p>Hỗ trợ đầy đủ các gói linh hoạt (Test 20 phút · 1 ngày · 7 ngày · 15 ngày · 30 ngày) — hỗ trợ đổi máy linh hoạt (1 phiên hoạt động/tài khoản).</p>
+        </div>
+        <div class="grid-2">
+          <div class="plan">
+            <h3>BoomKfg Standard (1 Tab)</h3>
+            <p class="plan-desc">Phù hợp người chơi cày 1 tài khoản chính gọn nhẹ, tiết kiệm chi phí.</p>
+            <div class="plan-chips">
+              <span class="chip">Test 20 phút</span>
+              <span class="chip">1 ngày</span>
+              <span class="chip">7 ngày</span>
+              <span class="chip">15 ngày</span>
+              <span class="chip">30 ngày</span>
+            </div>
+            <ul>
+              <li>Chạy tối đa 1 cửa sổ game cùng lúc</li>
+              <li>Chạy nền 100%, không chiếm chuột/bàn phím</li>
+              <li>Tự tạo phòng, chọn KFG 6, tự đánh &amp; thoát phòng</li>
+              <li>Tự mua &amp; tự cài vật phẩm vào 6 ô đầu</li>
+              <li>Thống kê Vàng kiếm, Vàng/h, Vàng/ngày</li>
+              <li>Tự đồng bộ khi Boom Việt cập nhật phiên bản</li>
+            </ul>
+            <div class="plan-actions">
+              <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
+                💬 Liên hệ báo giá — Zalo 0362876794
+              </a>
+              <a class="btn btn-outline" href="https://github.com/CuongMaiVPR/boomauto-release/releases/latest/download/BoomKfgStandard.exe">
+                ⬇ Tải BoomKfgStandard.exe
+              </a>
+            </div>
+          </div>
+
+          <div class="plan featured">
+            <span class="plan-tag">PHỔ BIẾN NHẤT</span>
+            <h3>BoomKfg Multi (Nhiều Tab)</h3>
+            <p class="plan-desc">Dành cho dân cày vàng chuyên nghiệp treo nhiều cửa sổ game cùng lúc.</p>
+            <div class="plan-chips">
+              <span class="chip">Test 20 phút</span>
+              <span class="chip">1 ngày</span>
+              <span class="chip">7 ngày</span>
+              <span class="chip">15 ngày</span>
+              <span class="chip">30 ngày</span>
+            </div>
+            <ul>
+              <li><strong>Không giới hạn số tab</strong> — treo 5, 10+ cửa sổ song song</li>
+              <li>Nút <strong>Xếp gọn (y=0)</strong> &amp; Tích tất cả / Chạy tất cả</li>
+              <li>Tối ưu đa tab (đồng hồ 1ms, cache map, giảm 85% đọc RAM)</li>
+              <li>Tự mua &amp; cài vật phẩm độc lập cho từng nhân vật</li>
+              <li>Thống kê tổng Vàng/h &amp; Vàng/ngày của tất cả tab</li>
+              <li>Tự phục hồi lỗi tạm thời &amp; tự đồng bộ khi game update</li>
+            </ul>
+            <div class="plan-actions">
+              <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
+                💬 Liên hệ báo giá — Zalo 0362876794
+              </a>
+              <a class="btn btn-primary" href="https://github.com/CuongMaiVPR/boomauto-release/releases/latest/download/BoomKfg.exe">
+                ⬇ Tải BoomKfg.exe (Multi)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Hướng dẫn bắt đầu trong 4 bước</h2>
+          <p>Tải 1 file `.exe` duy nhất, không cần cài Python hay thư viện phức tạp.</p>
+        </div>
+        <div class="steps">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Tải file .exe</h3>
+            <p>Tải bản <strong>Multi</strong> hoặc <strong>Standard</strong> ở phía trên. Đưa file vào thư mục riêng (thêm vào ngoại lệ Windows Defender nếu bị nhận nhầm).</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Đăng nhập &amp; Kích hoạt</h3>
+            <p>Chạy bằng quyền Administrator, nhập Tài khoản/Mật khẩu và Key kích hoạt lần đầu. Tool tự lưu phiên cho những lần mở sau.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Mở game &amp; Quét lại</h3>
+            <p>Đăng nhập nhân vật Boom Việt, bấm <strong>Quét lại</strong> và bấm <strong>Xếp gọn (y=0)</strong> để sắp xếp các cửa sổ gọn gàng.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">4</div>
+            <h3>Tích chọn &amp; Chạy</h3>
+            <p>Tích vào các tab cần cày và bấm <strong>Chạy cửa sổ đã tích</strong>. Tool sẽ tự mua đồ, tự tạo phòng KFG 6 và cày Vàng/Exp liên tục.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Câu hỏi thường gặp</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>Tôi có thể test thử trước khi mua không?</summary>
+            <p>Có! Chúng tôi có sẵn tài khoản test 20 phút cho cả bản Standard và Multi. Nhắn Zalo <strong>0362876794</strong> để nhận tài khoản test ngay.</p>
+          </details>
+          <details class="faq">
+            <summary>Tool có chạy được trong máy ảo VMware / VPS không?</summary>
+            <p>Có! Bản mới nhất đã tích hợp sẵn kho chứng chỉ SSL (certifi) nên chạy mượt trên cả Windows thật, VMware, VPS và các bản Windows Lite/Ghost.</p>
+          </details>
+          <details class="faq">
+            <summary>Một tài khoản có đăng nhập ở máy khác được không?</summary>
+            <p>Có thể chuyển sang máy khác bất cứ lúc nào. Hệ thống cho phép 1 phiên hoạt động duy nhất tại một thời điểm (khi máy mới đăng nhập, máy cũ sẽ tự đăng xuất).</p>
+          </details>
+          <details class="faq">
+            <summary>Khi Boom Việt cập nhật phiên bản mới thì sao?</summary>
+            <p>Tool tự động tải bảng offset mới từ server mỗi khi mở lại — bạn chỉ cần tắt mở lại tool mà không cần phải tải lại file `.exe` mới.</p>
+          </details>
+          <details class="faq">
+            <summary>Cần chuẩn bị vật phẩm gì để cày map KFG 6?</summary>
+            <p>Mỗi trận tiêu hao chuẩn 1 Nhân sâm, 1 Khiên thường, 1 Đinh (và Khiên tự động dự phòng). Chỉ cần trong acc có sẵn vàng, tool sẽ tự mua và tự cài đúng vào 6 ô đầu.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <h2>Cần tư vấn, nhận acc test hoặc mua key?</h2>
+          <p>Liên hệ trực tiếp qua Zalo để được báo giá tốt nhất và hỗ trợ cài đặt từ A–Z.</p>
+          <div class="hero-cta" style="margin-bottom:0">
+            <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
+              💬 Nhắn Zalo: 0362876794
+            </a>
+            <button class="btn btn-outline" type="button" onclick="copyZalo()">
+              📋 Sao chép số Zalo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 <strong>Auto Vàng Exp Boom Việt</strong> · Hỗ trợ Zalo: <a href="https://zalo.me/0362876794" target="_blank" rel="noopener" style="color:var(--primary)">0362876794</a>
+    </div>
+  </footer>
+
+  <a class="zalo-float" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
+    💬 Zalo 0362876794
+  </a>
+  <div id="toast" class="toast">Đã sao chép số Zalo: 0362876794</div>
+
+  <script>
+    function copyZalo() {
+      navigator.clipboard?.writeText("0362876794").catch(() => {});
+      const t = document.getElementById("toast");
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+  </script>
+</body>
+</html>
