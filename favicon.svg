@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <radialGradient id="bomb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="45%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.45"/>
+  <!-- Water balloon knot -->
+  <path d="M26 15 L38 15 L35 21 L29 21 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Water balloon body -->
+  <circle cx="31" cy="36" r="19" fill="url(#bomb)" stroke="#bae6fd" stroke-width="1.6"/>
+  <!-- Gloss highlight -->
+  <ellipse cx="24" cy="28" rx="6.5" ry="4" transform="rotate(-28 24 28)" fill="#ffffff" fill-opacity="0.55"/>
+  <!-- Golden coin badge bottom-right -->
+  <circle cx="45" cy="45" r="12.5" fill="url(#gold)" stroke="#fef9c3" stroke-width="2"/>
+  <circle cx="45" cy="45" r="8.5" fill="none" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.65"/>
+  <!-- Lightning / sparkle inside coin -->
+  <path d="M46.5 38.5 L41.5 45.5 L45 45.5 L43.5 51.5 L48.5 44.5 L45 44.5 Z" fill="#92400e"/>
+  <!-- Top-right sparkle -->
+  <path d="M51 11 L52.4 15.2 L56.6 16.6 L52.4 18 L51 22.2 L49.6 18 L45.4 16.6 L49.6 15.2 Z" fill="#fde047"/>
+</svg>
