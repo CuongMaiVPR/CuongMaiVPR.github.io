@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Auto Vàng Exp Boom Việt — Chạy Nền 100%, Đa Tab Siêu Mượt</title>
+  <title>MTCV Auto Upgrade &amp; Ladder Dev — Auto Boom Việt Đa Chức Năng</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#070b14" />
-  <meta name="description" content="Auto Vàng Exp Boom Việt (BoomKfg) — Chạy nền 100% không chiếm chuột phím, hỗ trợ đa tab, tự mua & cài vật phẩm, thống kê Vàng/h & Vàng/ngày, tự cập nhật khi game update." />
+  <meta name="description" content="MTCV Auto Upgrade &amp; Ladder Dev cho Boom Việt 3.1.8 — Săn Boss Hero &amp; Mèo Ú Noel, KFG 6 chạy level siêu nhanh, PangLand 13 kiếm 200 điểm siêu cấp, BoomEvent, BoomShop, BoomLogin, Giftcode đa tab, cày vàng 30M+/ngày chỉ 5k." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
     :root {
       --bg: #070b14;
       --bg-soft: #0d1424;
-      --card: rgba(17, 25, 45, 0.78);
+      --card: rgba(17, 25, 45, 0.82);
       --border: rgba(148, 163, 184, 0.16);
       --text: #f1f5f9;
       --muted: #94a3b8;
@@ -46,7 +46,7 @@
     header {
       position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.75);
+      background: rgba(7, 11, 20, 0.8);
       border-bottom: 1px solid var(--border);
     }
     .nav {
@@ -63,7 +63,7 @@
       display: grid; place-items: center; font-size: 1.15rem;
       box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
     }
-    .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -88,7 +88,7 @@
     .btn-sm { padding: 8px 14px; font-size: 0.86rem; border-radius: 10px; }
 
     /* Hero */
-    .hero { padding: 72px 0 56px; text-align: center; }
+    .hero { padding: 68px 0 52px; text-align: center; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px;
@@ -98,7 +98,7 @@
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
     h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.15;
+      font-size: clamp(2rem, 5vw, 3.35rem); font-weight: 800; line-height: 1.15;
       letter-spacing: -0.025em; margin-bottom: 18px;
     }
     .grad {
@@ -106,12 +106,12 @@
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .hero-sub {
-      max-width: 720px; margin: 0 auto 32px; color: var(--muted); font-size: 1.06rem;
+      max-width: 760px; margin: 0 auto 30px; color: var(--muted); font-size: 1.04rem;
     }
-    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 36px; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 34px; }
     .stats {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-      max-width: 880px; margin: 0 auto;
+      max-width: 920px; margin: 0 auto;
     }
     .stat {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 14px;
@@ -119,9 +119,20 @@
     .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--gold); }
     .stat-label { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
 
+    /* Notice strip */
+    .upgrade-banner {
+      max-width: 920px; margin: 24px auto 0;
+      padding: 14px 18px; border-radius: 14px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #d1fae5; font-size: 0.9rem; text-align: left;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .upgrade-banner strong { color: #fde047; }
+
     /* Sections */
-    section { padding: 64px 0; }
-    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+    section { padding: 60px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
     .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 10px; }
     .sec-head p { color: var(--muted); font-size: 0.98rem; }
 
@@ -129,7 +140,7 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 24px; transition: border-color .2s, transform .2s;
+      padding: 22px; transition: border-color .2s, transform .2s;
     }
     .card:hover { border-color: rgba(56, 189, 248, 0.42); transform: translateY(-3px); }
     .f-icon {
@@ -137,11 +148,78 @@
       display: grid; place-items: center; font-size: 1.3rem;
       background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25);
     }
-    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
-    .card p { font-size: 0.9rem; color: var(--muted); }
+    .card h3 { font-size: 1.03rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 0.89rem; color: var(--muted); }
 
-    /* Editions / Pricing */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 920px; margin: 0 auto; }
+    /* Visual Pricing Tabs */
+    .pricing-tabs {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 0.93rem;
+      background: rgba(255, 255, 255, 0.05); color: var(--muted);
+      border: 1px solid var(--border); cursor: pointer;
+      transition: all .2s; font-family: inherit;
+    }
+    .tab-btn:hover { color: var(--text); border-color: rgba(56, 189, 248, 0.4); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.32);
+    }
+    .tab-panel { display: none; animation: fadeIn .25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .tier-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin-bottom: 28px;
+    }
+    .tier-card {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px 20px; text-align: center;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .tier-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.5); }
+    .tier-card.popular {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.13), rgba(17, 25, 45, 0.94));
+      box-shadow: 0 16px 40px rgba(56, 189, 248, 0.14);
+    }
+    .tier-card.lifetime {
+      border-color: rgba(251, 191, 36, 0.72);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.14), rgba(17, 25, 45, 0.95));
+      box-shadow: 0 16px 44px rgba(251, 191, 36, 0.14);
+    }
+    .tier-badge {
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+      padding: 3px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      white-space: nowrap;
+    }
+    .tier-badge.cyan { background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #fff; }
+    .tier-badge.gold { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0b1120; }
+    .tier-duration { font-size: 1.08rem; font-weight: 800; color: #e2e8f0; margin-bottom: 6px; }
+    .tier-price { font-size: 1.95rem; font-weight: 800; color: var(--gold); letter-spacing: -0.02em; margin-bottom: 4px; }
+    .tier-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+
+    .included-box {
+      background: var(--card); border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px; padding: 26px 28px;
+    }
+    .included-box h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 16px; color: #7dd3fc; }
+    .included-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 24px;
+    }
+    .inc-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.91rem; color: #e2e8f0; line-height: 1.5;
+    }
+    .inc-item span.ico { font-size: 1.15rem; flex-shrink: 0; line-height: 1.3; }
+
+    /* Editions / Download cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 960px; margin: 0 auto; }
     .plan {
       position: relative; background: var(--card); border: 1px solid var(--border);
       border-radius: 20px; padding: 30px; display: flex; flex-direction: column;
@@ -189,7 +267,7 @@
     }
 
     /* FAQ */
-    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-list { max-width: 840px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     details.faq {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px;
     }
@@ -236,8 +314,8 @@
 
     @media (max-width: 880px) {
       .nav-links { display: none; }
-      .grid-3 { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3, .tier-grid { grid-template-columns: 1fr; }
+      .grid-2, .included-grid { grid-template-columns: 1fr; }
       .stats, .steps { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 520px) {
@@ -249,18 +327,19 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <span class="brand-icon">💣</span>
-        <span>Auto Vàng Exp Boom Việt</span>
+        <span class="brand-icon">⚡</span>
+        <span>MTCV Auto · Boom Việt</span>
       </a>
       <nav class="nav-links">
+        <a href="#pricing">Bảng giá</a>
+        <a href="#editions">Tải Tool</a>
         <a href="#features">Tính năng</a>
-        <a href="#editions">Phiên bản &amp; Tải về</a>
-        <a href="#services">Dịch vụ cày thuê</a>
+        <a href="#services">Cày thuê</a>
         <a href="#guide">Hướng dẫn</a>
         <a href="#faq">Hỏi đáp</a>
       </nav>
       <a class="btn btn-gold btn-sm" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
-        Liên hệ báo giá
+        Mua Key · Zalo
       </a>
     </div>
   </header>
@@ -270,48 +349,317 @@
       <div class="container">
         <div class="badge">
           <span class="dot"></span>
-          Hỗ trợ Boom Việt 3.1.4 mới nhất · Tự động cập nhật khi game update
+          Hỗ trợ Boom Việt 3.1.8 mới nhất · Tự động đồng bộ khi game update
         </div>
         <h1>
-          <span class="grad">Auto Vàng Exp Boom Việt</span><br />
-          Chạy Nền 100% — Cày Đa Tab Siêu Mượt
+          <span class="grad">MTCV Auto Upgrade</span><br />
+          Hệ Sinh Thái Auto Boom Việt All-in-One
         </h1>
         <p class="hero-sub">
-          Bộ công cụ tự động toàn diện cho Boom Việt: <strong>MTCV Auto All-in-One</strong> (Săn Boss Hero, KFG 6, PangLand 13), cày Vàng &amp; Exp đạt tới
-          <strong>30 triệu vàng / ngày</strong>, kéo Đấu hạng 1v1 / 2v2 / 3v3, Đập trứng, Quay Bingbing &amp; <strong>Mở Gấu</strong> tốc độ cao.
-          Chạy nền 100%, không chiếm chuột phím, ẩn tab tàng hình xuyên chuột (F9).
+          Tất cả công cụ mạnh nhất gói gọn trong <strong>2 phiên bản chính thức</strong>:
+          <strong>MTCV Auto Upgrade</strong> (7 tính năng đa tab: Săn Boss Hero &amp; Mèo Ú Noel, KFG 6 chạy level siêu nhanh, PangLand 13, BoomEvent, BoomShop, BoomLogin, Giftcode)
+          và <strong>Ladder Dev</strong> (kéo Đấu hạng 1v1 / 2v2 / 3v3 toàn bộ bản đồ).
+          Chạy nền 100%, ẩn tab tàng hình xuyên chuột (F9), farm vàng <strong>30M+ / ngày</strong>.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://github.com/CuongMaiVPR/mtcv-auto-release/releases/download/v1.0.3/MTCVAuto.exe">
-            ⬇ Tải MTCV Auto (All-in-One)
+          <a class="btn btn-primary" href="https://github.com/CuongMaiVPR/mtcv-auto-release/releases/download/v1.0.3/MTCVAuto_Upgrade.exe">
+            ⬇ Tải MTCVAuto_Upgrade.exe
           </a>
-          <a class="btn btn-outline" href="https://github.com/CuongMaiVPR/boomauto-release/releases/latest/download/BoomKfg.exe">
-            ⬇ Tải BoomKfg Multi
+          <a class="btn btn-outline" href="https://github.com/CuongMaiVPR/boomauto-release/releases/download/kfg-v2.0.0/BoomLadderAuto_dev.exe">
+            ⬇ Tải BoomLadderAuto_dev.exe
           </a>
-          <a class="btn btn-outline" href="https://github.com/CuongMaiVPR/boomhero-release/releases/latest/download/BoomHero.exe">
-            ⬇ Tải BoomHero
-          </a>
-          <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
-            💬 Liên hệ báo giá (Zalo)
+          <a class="btn btn-gold" href="#pricing">
+            💎 Xem Bảng Giá Chi Tiết
           </a>
         </div>
 
         <div class="stats">
           <div class="stat">
-            <div class="stat-num">30 Triệu</div>
-            <div class="stat-label">Vàng / ngày (hiệu suất tối đa)</div>
+            <div class="stat-num">30M+</div>
+            <div class="stat-label">Vàng / ngày (hiệu suất farm tối đa)</div>
           </div>
           <div class="stat">
-            <div class="stat-num">~6.4s</div>
-            <div class="stat-label">Tốc độ trung bình mỗi trận KFG 6</div>
+            <div class="stat-num">7 trong 1</div>
+            <div class="stat-label">Đầy đủ tính năng trong 1 gói duy nhất</div>
           </div>
           <div class="stat">
             <div class="stat-num">100%</div>
-            <div class="stat-label">Chạy nền, ẩn tab tàng hình &amp; xuyên chuột</div>
+            <div class="stat-label">Chạy nền, ẩn tab tàng hình (F9)</div>
           </div>
           <div class="stat">
-            <div class="stat-num">Auto Sync</div>
-            <div class="stat-label">Tự đồng bộ offset khi game update</div>
+            <div class="stat-num">5.000đ</div>
+            <div class="stat-label">Dịch vụ cày vàng / 1 triệu vàng</div>
+          </div>
+        </div>
+
+        <div class="upgrade-banner">
+          <span style="font-size:1.25rem;line-height:1.2">🎉</span>
+          <div>
+            <strong>Quyền lợi tài khoản cũ:</strong> Toàn bộ tài khoản gói cũ (<strong>Standard, Multi, Boss, Hero, Golem</strong>) đều đăng nhập trực tiếp được vào <strong>Gói Đa Chức Năng</strong> trên <strong>MTCV Auto Upgrade</strong> (mở đầy đủ 7 tính năng, trừ Ladder Dev). Tài khoản <strong>BoomEvent</strong> và <strong>Ladder Dev</strong> cũ giữ nguyên chức năng như trước.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB BẢNG GIÁ TRỰC QUAN -->
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Bảng Giá Trực Quan</h2>
+          <p>Chọn tab bên dưới để xem chi tiết từng gói bản quyền &amp; dịch vụ cày thuê — minh bạch, kích hoạt ngay trong 1 phút.</p>
+        </div>
+
+        <div class="pricing-tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="tab-multi" onclick="switchPricingTab('tab-multi', this)">
+            💎 Gói Đa Chức Năng (MTCV Upgrade)
+          </button>
+          <button class="tab-btn" type="button" data-tab="tab-ladder" onclick="switchPricingTab('tab-ladder', this)">
+            🏆 Gói Ladder Dev (Leo Hạng)
+          </button>
+          <button class="tab-btn" type="button" data-tab="tab-service" onclick="switchPricingTab('tab-service', this)">
+            🪙 Cày Vàng 5k &amp; Cày Level
+          </button>
+        </div>
+
+        <!-- TAB 1: GÓI ĐA CHỨC NĂNG -->
+        <div id="tab-multi" class="tab-panel active">
+          <div class="tier-grid">
+            <div class="tier-card">
+              <div>
+                <div class="tier-duration">Gói 1 Ngày</div>
+                <div class="tier-price">20.000đ</div>
+                <div class="tier-sub">Trải nghiệm full 7 tính năng · 24 giờ</div>
+              </div>
+              <a class="btn btn-outline btn-sm" href="https://zalo.me/0362876794" target="_blank" rel="noopener">Mua gói 1 ngày</a>
+            </div>
+
+            <div class="tier-card">
+              <div>
+                <div class="tier-duration">Gói 3 Ngày</div>
+                <div class="tier-price">40.000đ</div>
+                <div class="tier-sub">~13.3k / ngày · Tiết kiệm 33%</div>
+              </div>
+              <a class="btn btn-outline btn-sm" href="https://zalo.me/0362876794" target="_blank" rel="noopener">Mua gói 3 ngày</a>
+            </div>
+
+            <div class="tier-card popular">
+              <span class="tier-badge cyan">PHỔ BIẾN</span>
+              <div>
+                <div class="tier-duration">Gói 7 Ngày</div>
+                <div class="tier-price">70.000đ</div>
+                <div class="tier-sub">Chỉ 10.000đ / ngày · Cày tuần siêu êm</div>
+              </div>
+              <a class="btn btn-primary btn-sm" href="https://zalo.me/0362876794" target="_blank" rel="noopener">Mua gói 7 ngày</a>
+            </div>
+
+            <div class="tier-card">
+              <div>
+                <div class="tier-duration">Gói 15 Ngày</div>
+                <div class="tier-price">110.000đ</div>
+                <div class="tier-sub">~7.3k / ngày · Tối ưu cày sự kiện</div>
+              </div>
+              <a class="btn btn-outline btn-sm" href="https://zalo.me/0362876794" target="_blank" rel="noopener">Mua gói 15 ngày</a>
+            </div>
+
+            <div class="tier-card popular">
+              <span class="tier-badge cyan">TIẾT KIỆM</span>
+              <div>
+                <div class="tier-duration">Gói 30 Ngày</div>
+                <div class="tier-price">150.000đ</div>
+                <div class="tier-sub">Chỉ 5.000đ / ngày · Treo máy cả tháng</div>
+              </div>
+              <a class="btn btn-primary btn-sm" href="https://zalo.me/0362876794" target="_blank" rel="noopener">Mua gói 30 ngày</a>
+            </div>
+
+            <div class="tier-card lifetime">
+              <span class="tier-badge gold">BEST VALUE · TRỌN ĐỜI</span>
+              <div>
+                <div class="tier-duration">Gói Vĩnh Viễn</div>
+                <div class="tier-price">250.000đ</div>
+                <div class="tier-sub">Mua 1 lần · Dùng mãi mãi, cập nhật miễn phí</div>
+              </div>
+              <a class="btn btn-gold btn-sm" href="https://zalo.me/0362876794" target="_blank" rel="noopener">Mua gói Vĩnh viễn</a>
+            </div>
+          </div>
+
+          <div class="included-box">
+            <h3>✨ 7 Tính Năng Bao Gồm Trong Gói Đa Chức Năng (trừ Ladder Dev)</h3>
+            <div class="included-grid">
+              <div class="inc-item">
+                <span class="ico">⚔️</span>
+                <div><strong>Auto Săn Boss Hero &amp; Mèo Ú Noel:</strong> Đa cặp độc lập, tự tìm Boss, tự mua &amp; cài vật phẩm, Acc Chính dùng Sâm nhặt vàng.</div>
+              </div>
+              <div class="inc-item">
+                <span class="ico">⚡</span>
+                <div><strong>Auto KFG 6 (Đa tab):</strong> Chạy level siêu nhanh, farm vàng tốc độ 30M+/ngày, tự mua &amp; cài ô tự động.</div>
+              </div>
+              <div class="inc-item">
+                <span class="ico">👹</span>
+                <div><strong>Auto Boss PangLand 13 (Đa tab):</strong> Kiếm 200 điểm siêu cấp dễ dàng, chạy song song nhiều tab ổn định.</div>
+              </div>
+              <div class="inc-item">
+                <span class="ico">🥚</span>
+                <div><strong>Auto Sự Kiện (BoomEvent):</strong> Đập trứng, Quay BingBing, Mở Gấu (Chìa thường / Chìa vàng) nhiều acc cùng lúc + subtab Mua nguyên liệu nhanh.</div>
+              </div>
+              <div class="inc-item">
+                <span class="ico">🛒</span>
+                <div><strong>Cửa Hàng nhanh (BoomShop):</strong> Mua vật phẩm hàng loạt không cần thao tác tay, chia đợt thông minh.</div>
+              </div>
+              <div class="inc-item">
+                <span class="ico">🔑</span>
+                <div><strong>Đăng Nhập nhanh (BoomLogin):</strong> Quét tab &amp; đăng nhập hàng loạt từ file <code>.txt</code>, tự chọn kênh.</div>
+              </div>
+              <div class="inc-item">
+                <span class="ico">🎁</span>
+                <div><strong>Nhập Giftcode đa tab:</strong> Gửi hàng loạt mã giftcode song song cho nhiều acc siêu nhanh (chạy ngầm không chiếm chuột phím).</div>
+              </div>
+              <div class="inc-item">
+                <span class="ico">👻</span>
+                <div><strong>Tiện ích đi kèm:</strong> Ẩn tab game tàng hình xuyên chuột (F9), dừng khẩn cấp (F8), tự cập nhật 1 bấm khi có bản mới.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: GÓI LADDER DEV -->
+        <div id="tab-ladder" class="tab-panel">
+          <div class="grid-2" style="max-width:760px">
+            <div class="plan featured" style="grid-column: 1 / -1">
+              <span class="plan-tag">CHUYÊN DỤNG · ĐẤU HẠNG</span>
+              <h3>🏆 Auto Leo Hạng (Ladder Dev)</h3>
+              <div class="plan-price">Liên hệ báo giá <span>· Zalo 0362876794</span></div>
+              <p class="plan-desc">Công cụ kéo Đấu hạng chuyên sâu 1v1 / 2v2 / 3v3 — hỗ trợ mở toàn bộ 12 bản đồ Đấu hạng.</p>
+              <div class="plan-chips">
+                <span class="chip">1v1 · 2v2 · 3v3</span>
+                <span class="chip">Mở đủ 12 bản đồ</span>
+                <span class="chip">Luân phiên A⇄B</span>
+                <span class="chip">Chống người lạ</span>
+              </div>
+              <ul>
+                <li>Hỗ trợ đầy đủ chế độ <strong>1v1, 2v2, 3v3</strong> — tự tạo phòng, gom đồng đội &amp; ghép trận chuẩn bậc</li>
+                <li><strong>1 Acc Chính chỉ thắng</strong> + nhiều Acc Phụ xếp hàng bơm điểm (hoặc luân phiên A⇄B)</li>
+                <li>Mở khóa <strong>toàn bộ bản đồ Đấu hạng</strong>, tự động đặt tên phòng ngẫu nhiên</li>
+                <li>Phát hiện sớm người lạ, tự hủy tìm trận để bảo vệ đội ngay lập tức</li>
+                <li>Có thể dùng trực tiếp bản rời <strong>BoomLadderAuto_dev.exe</strong> hoặc mở ngay tab Ladder Dev trong <strong>MTCVAuto_Upgrade.exe</strong></li>
+              </ul>
+              <div class="plan-actions">
+                <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
+                  💬 Liên hệ báo giá Ladder Dev — Zalo 0362876794
+                </a>
+                <a class="btn btn-primary" href="https://github.com/CuongMaiVPR/boomauto-release/releases/download/kfg-v2.0.0/BoomLadderAuto_dev.exe">
+                  ⬇ Tải BoomLadderAuto_dev.exe
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: DỊCH VỤ CÀY THUÊ -->
+        <div id="tab-service" class="tab-panel">
+          <div class="grid-2">
+            <div class="plan featured">
+              <span class="plan-tag">GIÁ SIÊU TỐT</span>
+              <h3>🪙 Dịch vụ Cày Vàng</h3>
+              <div class="plan-price">5.000đ <span>/ 1 triệu vàng</span></div>
+              <p class="plan-desc">Nhận cày vàng số lượng lớn cho mọi tài khoản Boom Việt, tốc độ cực nhanh &amp; bảo mật tuyệt đối.</p>
+              <ul>
+                <li>Đơn giá minh bạch: <strong>5k / 1 triệu vàng</strong></li>
+                <li>Tốc độ farm vàng <strong>30M+ / ngày</strong>, bàn giao đúng tiến độ</li>
+                <li>Cam kết bảo mật tài khoản tuyệt đối 100%</li>
+                <li>Cập nhật tiến độ trực tiếp qua Zalo bất cứ lúc nào</li>
+              </ul>
+              <div class="plan-actions">
+                <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
+                  💬 Đặt cày vàng — Zalo 0362876794
+                </a>
+              </div>
+            </div>
+
+            <div class="plan">
+              <h3>🚀 Dịch vụ Cày Level (Exp)</h3>
+              <div class="plan-price">Theo yêu cầu <span>· báo giá trực tiếp</span></div>
+              <p class="plan-desc">Nhận cày cấp độ, kéo Exp siêu tốc theo mốc level bạn mong muốn.</p>
+              <ul>
+                <li>Hỗ trợ cày mọi mốc Level theo yêu cầu</li>
+                <li>Tối ưu Exp KFG 6 siêu nhanh + tích lũy thêm vàng</li>
+                <li>An toàn, uy tín, bảo mật thông tin tài khoản</li>
+                <li>Tư vấn lộ trình &amp; báo giá nhanh trong 1 phút</li>
+              </ul>
+              <div class="plan-actions">
+                <a class="btn btn-primary" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
+                  💬 Báo giá cày Level — Zalo 0362876794
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TẢI TOOL CHÍNH THỨC (CHỈ 2 TOOL CHÍNH) -->
+    <section id="editions">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Tải Tool Chính Thức</h2>
+          <p>Gọn gàng chỉ còn 2 bộ công cụ chính thức, luôn được cập nhật mới nhất cho Boom Việt 3.1.8.</p>
+        </div>
+        <div class="grid-2">
+          <div class="plan featured">
+            <span class="plan-tag">TOOL CHÍNH · ALL-IN-ONE</span>
+            <h3>MTCV Auto Upgrade</h3>
+            <div class="plan-price">Từ 20.000đ <span>· Vĩnh viễn 250.000đ</span></div>
+            <p class="plan-desc">Phần mềm tổng hợp đa chức năng hoàn chỉnh nhất — 1 file duy nhất cho toàn bộ nhu cầu cày game.</p>
+            <div class="plan-chips">
+              <span class="chip">Boss Hero &amp; Mèo Ú</span>
+              <span class="chip">KFG 6</span>
+              <span class="chip">PangLand 13</span>
+              <span class="chip">BoomEvent</span>
+              <span class="chip">Shop · Login · Giftcode</span>
+            </div>
+            <ul>
+              <li>⚔️ <strong>Auto Săn Boss Hero &amp; Mèo Ú Noel</strong> (tùy chọn bật/tắt Mèo Ú)</li>
+              <li>⚡ <strong>Auto KFG 6 (Đa tab):</strong> Chạy level siêu nhanh, farm vàng <strong>30M+ / ngày</strong></li>
+              <li>👹 <strong>Auto Boss PangLand 13 (Đa tab):</strong> Kiếm 200 điểm siêu cấp dễ dàng</li>
+              <li>🥚 <strong>Auto Sự Kiện (BoomEvent):</strong> Đập trứng, Quay BingBing, Mở Gấu + Mua nguyên liệu nhanh</li>
+              <li>🛒🔑🎁 Tích hợp miễn phí <strong>BoomShop</strong>, <strong>BoomLogin</strong> &amp; <strong>Nhập Giftcode đa tab</strong></li>
+              <li>Hỗ trợ đăng nhập bằng <strong>tài khoản gói cũ (Standard, Multi, Boss, Hero)</strong> &amp; gói Đa Chức Năng mới</li>
+            </ul>
+            <div class="plan-actions">
+              <a class="btn btn-primary" href="https://github.com/CuongMaiVPR/mtcv-auto-release/releases/download/v1.0.3/MTCVAuto_Upgrade.exe">
+                ⬇ Tải MTCVAuto_Upgrade.exe (Bản mới nhất)
+              </a>
+              <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
+                💬 Mua Key / Test thử — Zalo 0362876794
+              </a>
+            </div>
+          </div>
+
+          <div class="plan">
+            <span class="plan-tag" style="background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff">ĐẤU HẠNG · LADDER DEV</span>
+            <h3>BoomLadderAuto Dev</h3>
+            <div class="plan-price">Liên hệ Zalo <span>· Báo giá riêng</span></div>
+            <p class="plan-desc">Tool chuyên dụng kéo Đấu hạng 1v1 / 2v2 / 3v3 gọn nhẹ, ổn định cao.</p>
+            <div class="plan-chips">
+              <span class="chip">1v1 / 2v2 / 3v3</span>
+              <span class="chip">Đủ 12 bản đồ</span>
+              <span class="chip">Chống người lạ</span>
+              <span class="chip">Ẩn tab F9</span>
+            </div>
+            <ul>
+              <li>Tự động kéo Đấu hạng <strong>1v1, 2v2, 3v3</strong> cho 1 Acc Chính + nhiều Acc Phụ</li>
+              <li>Mở khóa toàn bộ <strong>12 bản đồ Đấu hạng</strong>, đặt tên phòng ngẫu nhiên</li>
+              <li>Tự đọc điểm bậc, ghép cặp chính xác &amp; luân phiên A⇄B linh hoạt</li>
+              <li>Phát hiện sớm người lạ vào phòng, tự hủy tìm trận cứu đội ngay lập tức</li>
+              <li>Tài khoản <strong>Ladder Dev</strong> cũ giữ nguyên toàn bộ chức năng &amp; thời hạn</li>
+            </ul>
+            <div class="plan-actions">
+              <a class="btn btn-primary" href="https://github.com/CuongMaiVPR/boomauto-release/releases/download/kfg-v2.0.0/BoomLadderAuto_dev.exe">
+                ⬇ Tải BoomLadderAuto_dev.exe (Bản mới nhất)
+              </a>
+              <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
+                💬 Liên hệ báo giá — Zalo 0362876794
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -320,216 +668,39 @@
     <section id="features">
       <div class="container">
         <div class="sec-head">
-          <h2>Tính năng nổi bật</h2>
+          <h2>Ưu điểm nổi bật của hệ thống</h2>
           <p>Được tối ưu cho treo máy 24/7 trên cả máy thật lẫn máy ảo VMware / VPS.</p>
         </div>
         <div class="grid-3">
           <div class="card">
             <div class="f-icon">⚡</div>
             <h3>Chạy nền 100%, không chiếm chuột phím</h3>
-            <p>Điều khiển trực tiếp tiến trình game — bạn vẫn làm việc, lướt web, xem phim thoải mái trong khi tool tự động cày Vàng &amp; Exp ở nền.</p>
+            <p>Điều khiển trực tiếp tiến trình game — bạn vẫn làm việc, lướt web, xem phim thoải mái trong khi tool tự động cày đa tab ở nền.</p>
           </div>
           <div class="card">
-            <div class="f-icon">💣</div>
-            <h3>Đặt bóng liên tục, hạ nhanh Đợt 1</h3>
-            <p>Cơ chế rải bóng liên tục 25ms kết hợp Nhân sâm, Khiên, Đinh và đồng hồ 1ms giúp phủ kín sân 7×5 cực đều ngay cả khi treo 6–10 tab cùng lúc.</p>
+            <div class="f-icon">👻</div>
+            <h3>Ẩn tab tàng hình xuyên chuột (F9)</h3>
+            <p>Bấm F9 ẩn toàn bộ cửa sổ game tàng hình hoàn toàn nhưng game vẫn chạy mượt 60 FPS, không treo hook và tự hiện lại khi tắt tool.</p>
           </div>
           <div class="card">
             <div class="f-icon">🛒</div>
-            <h3>Tự mua &amp; tự cài vào 6 ô đầu</h3>
-            <p>Tự kiểm tra túi đồ, tự mua Nhân sâm, Khiên, Đinh khi xuống dưới ngưỡng và tự sắp xếp đúng vào 6 ô dùng trong trận.</p>
+            <h3>Tự mua &amp; tự trang bị vật phẩm</h3>
+            <p>Tự kiểm tra túi đồ, tự mua Nhân sâm, Khiên, Kim, Đinh khi thiếu và tự cài đúng ô chiến đấu mà không cần thao tác tay.</p>
+          </div>
+          <div class="card">
+            <div class="f-icon">🥚</div>
+            <h3>Sự kiện &amp; Giftcode đa tab siêu tốc</h3>
+            <p>Đập trứng, Quay BingBing, Mở Gấu (Chìa thường / Chìa vàng) và gửi hàng loạt Giftcode song song cho nhiều acc cùng lúc.</p>
           </div>
           <div class="card">
             <div class="f-icon">📊</div>
-            <h3>Thống kê Vàng/h &amp; Vàng/ngày</h3>
-            <p>Theo dõi số trận, vàng ước tính, tốc độ Vàng/giờ, Vàng/ngày và số vàng thực trong túi theo từng cửa sổ game cũng như tổng toàn bộ tab.</p>
-          </div>
-          <div class="card">
-            <div class="f-icon">🪟</div>
-            <h3>Ẩn tab tàng hình &amp; Xếp gọn (y=0)</h3>
-            <p>Ẩn cửa sổ game tàng hình xuyên chuột (vẫn chạy full 60 FPS) hoặc một bấm xếp tầng gọn sát mép trên trừ Taskbar; tự gỡ kẹt phòng/sảnh khi treo đêm.</p>
+            <h3>Thống kê thời gian thực</h3>
+            <p>Theo dõi số trận, vàng thực tế, tốc độ Vàng/giờ, Vàng/ngày (30M+) và tình trạng từng cửa sổ game trên giao diện Dashboard hiện đại.</p>
           </div>
           <div class="card">
             <div class="f-icon">☁️</div>
-            <h3>Tự cập nhật khi game update &amp; Chạy mượt VMware</h3>
-            <p>Tự tải cấu hình mới từ server khi Boom Việt ra phiên bản mới không cần tải lại file; tích hợp sẵn chứng chỉ SSL chạy mượt trên VMware &amp; Windows cũ.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="editions">
-      <div class="container">
-        <div class="sec-head">
-          <h2>Chọn phiên bản phù hợp</h2>
-          <p>Đầy đủ công cụ từ cày Vàng, Exp, Đập trứng, Bingbing đến kéo Đấu hạng 1:1 — hỗ trợ đổi máy linh hoạt.</p>
-        </div>
-        <div class="grid-2">
-          <div class="plan featured">
-            <span class="plan-tag">MỚI · ALL-IN-ONE</span>
-            <h3>MTCV Auto</h3>
-            <p class="plan-desc">Phần mềm tổng hợp đa chức năng: 1 tài khoản mở toàn bộ 3 chế độ Boss, hoặc dùng chung key lẻ từng gói.</p>
-            <div class="plan-chips">
-              <span class="chip">Boss Hero</span>
-              <span class="chip">Boss KFG6</span>
-              <span class="chip">PangLand13</span>
-              <span class="chip">1/7/15/30 ngày</span>
-            </div>
-            <ul>
-              <li>Tích hợp 3 chế độ: <strong>Săn Boss Hero · Boss KFG6 · Boss PangLand13</strong></li>
-              <li><strong>Tàng hình tab game xuyên chuột (F9)</strong> — không treo hook, tự hiện lại khi tắt tool</li>
-              <li>Tự kiểm tra túi đồ, tự mua &amp; tự cài đủ 7 vật phẩm vào <strong>ô 1–8</strong></li>
-              <li><strong>Tự động cập nhật (⟳ Cập nhật)</strong> 1 bấm từ GitHub, giữ nguyên key &amp; cấu hình</li>
-              <li>Hỗ trợ <strong>Boom Việt 3.1.4</strong> mới nhất &amp; chạy nhiều cặp song song ổn định</li>
-            </ul>
-            <div class="plan-actions">
-              <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
-                💬 Liên hệ báo giá — Zalo 0362876794
-              </a>
-              <a class="btn btn-primary" href="https://github.com/CuongMaiVPR/mtcv-auto-release/releases/download/v1.0.3/MTCVAuto.exe">
-                ⬇ Tải MTCVAuto.exe (v1.0.3 mới nhất)
-              </a>
-            </div>
-          </div>
-
-          <div class="plan featured">
-            <span class="plan-tag">SĂN BOSS HERO</span>
-            <h3>BoomHero</h3>
-            <p class="plan-desc">Tool chuyên dụng Săn Boss Chiến Binh Truyền Thuyết gọn nhẹ, chạy nhiều cặp độc lập.</p>
-            <div class="plan-chips">
-              <span class="chip">1 ngày</span>
-              <span class="chip">7 ngày</span>
-              <span class="chip">15 ngày</span>
-              <span class="chip">30 ngày</span>
-            </div>
-            <ul>
-              <li>Tự tạo phòng đấu với máy (AIB) / FFA, tự tìm &amp; hạ <strong>Chiến Binh Truyền Thuyết</strong></li>
-              <li>Ưu tiên dùng &amp; tự mua hàng <strong>Plus</strong> (Kim Plus, Khiên Plus, Nhân sâm, Đinh)</li>
-              <li>Tự cài đủ vật phẩm vào <strong>ô 1–8</strong> (tự gỡ đồ thừa nếu ô đầy)</li>
-              <li>Acc Chính tự dùng Nhân sâm lướt nhặt vàng sau khi hạ Boss</li>
-              <li>Tự đồng bộ offset khi Boom Việt cập nhật phiên bản mới (3.1.4)</li>
-            </ul>
-            <div class="plan-actions">
-              <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
-                💬 Liên hệ báo giá — Zalo 0362876794
-              </a>
-              <a class="btn btn-primary" href="https://github.com/CuongMaiVPR/boomhero-release/releases/latest/download/BoomHero.exe">
-                ⬇ Tải BoomHero.exe
-              </a>
-            </div>
-          </div>
-
-          <div class="plan">
-            <h3>BoomKfg Standard</h3>
-            <p class="plan-desc">Cày 1 tài khoản chính gọn nhẹ, tiết kiệm chi phí.</p>
-            <div class="plan-chips">
-              <span class="chip">Test 20 phút</span>
-              <span class="chip">1 ngày</span>
-              <span class="chip">7 ngày</span>
-              <span class="chip">15 ngày</span>
-              <span class="chip">30 ngày</span>
-            </div>
-            <ul>
-              <li>Chạy tối đa 1 cửa sổ game — <strong>lên đến 30 triệu vàng / ngày</strong></li>
-              <li>Chạy nền 100%, hỗ trợ <strong>Ẩn tab tàng hình &amp; xuyên chuột</strong></li>
-              <li>Tự tạo phòng, tự đánh &amp; thoát phòng siêu nhanh</li>
-              <li>Tự mua &amp; tự cài vật phẩm vào 6 ô đầu</li>
-              <li>Tích hợp sẵn <strong>Đập trứng, Bingbing &amp; Mở Gấu</strong> tốc độ cao</li>
-              <li>Tự đồng bộ khi Boom Việt cập nhật phiên bản</li>
-            </ul>
-            <div class="plan-actions">
-              <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
-                💬 Liên hệ báo giá — Zalo 0362876794
-              </a>
-              <a class="btn btn-outline" href="https://github.com/CuongMaiVPR/boomauto-release/releases/latest/download/BoomKfgStandard.exe">
-                ⬇ Tải BoomKfgStandard.exe
-              </a>
-            </div>
-          </div>
-
-          <div class="plan featured">
-            <span class="plan-tag">PHỔ BIẾN NHẤT</span>
-            <h3>BoomKfg Multi</h3>
-            <p class="plan-desc">Dành cho dân cày vàng treo nhiều cửa sổ game cùng lúc.</p>
-            <div class="plan-chips">
-              <span class="chip">Test 20 phút</span>
-              <span class="chip">1 ngày</span>
-              <span class="chip">7 ngày</span>
-              <span class="chip">15 ngày</span>
-              <span class="chip">30 ngày</span>
-            </div>
-            <ul>
-              <li><strong>Không giới hạn số tab</strong> — đạt tới <strong>30 triệu vàng / ngày / tab</strong></li>
-              <li>Hỗ trợ <strong>Ẩn tab tàng hình</strong>, <strong>Xếp gọn</strong> &amp; Chạy tất cả</li>
-              <li>Tự mua &amp; cài vật phẩm độc lập cho từng nhân vật</li>
-              <li>Tích hợp sẵn <strong>Đập trứng, Bingbing &amp; Mở Gấu</strong> chạy đồng loạt nhiều acc</li>
-              <li>Thống kê tổng Vàng/h &amp; Vàng/ngày của tất cả tab</li>
-              <li>Tự phục hồi lỗi &amp; tự đồng bộ khi game update</li>
-            </ul>
-            <div class="plan-actions">
-              <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
-                💬 Liên hệ báo giá — Zalo 0362876794
-              </a>
-              <a class="btn btn-primary" href="https://github.com/CuongMaiVPR/boomauto-release/releases/latest/download/BoomKfg.exe">
-                ⬇ Tải BoomKfg.exe
-              </a>
-            </div>
-          </div>
-
-          <div class="plan featured">
-            <span class="plan-tag">MỚI · ĐẤU HẠNG</span>
-            <h3>BoomLadder Auto</h3>
-            <p class="plan-desc">Tự động kéo Đấu hạng 1v1, 2v2, 3v3 cho 1 Acc Chính và nhiều Acc Phụ.</p>
-            <div class="plan-chips">
-              <span class="chip">1 ngày</span>
-              <span class="chip">7 ngày</span>
-              <span class="chip">15 ngày</span>
-              <span class="chip">30 ngày</span>
-            </div>
-            <ul>
-              <li>Hỗ trợ ghép cặp <strong>1v1, 2v2, 3v3</strong>, tự tạo phòng &amp; gom đồng đội</li>
-              <li><strong>1 Acc Chính chỉ thắng</strong> + nhiều Acc Phụ xếp hàng bơm điểm</li>
-              <li>Tự đọc điểm &amp; ghép đúng phạm vi bậc, mỗi cặp 1 bản đồ riêng</li>
-              <li>Phát hiện sớm người lạ, tự hủy tìm cứu đội còn lại ngay lập tức</li>
-              <li>Chạy song song nhiều cặp, ẩn tab tàng hình &amp; xếp gọn</li>
-            </ul>
-            <div class="plan-actions">
-              <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
-                💬 Liên hệ báo giá — Zalo 0362876794
-              </a>
-              <a class="btn btn-primary" href="https://github.com/CuongMaiVPR/boomauto-release/releases/latest/download/BoomLadderAuto_v2.exe">
-                ⬇ Tải BoomLadderAuto_v2.exe (1v1 / 2v2 / 3v3)
-              </a>
-              <a class="btn btn-outline" href="https://github.com/CuongMaiVPR/boomauto-release/releases/latest/download/BoomLadderAuto.exe">
-                ⬇ Tải BoomLadderAuto.exe (Bản 1v1 gốc)
-              </a>
-            </div>
-          </div>
-
-          <div class="plan">
-            <h3>BoomEvent v2.0</h3>
-            <p class="plan-desc">Công cụ riêng chuyên Đập trứng, Quay Bingbing &amp; Mở Gấu (Chìa thường / Chìa vàng) tốc độ cao.</p>
-            <div class="plan-chips">
-              <span class="chip">Đập trứng</span>
-              <span class="chip">Bingbing</span>
-              <span class="chip">Mở Gấu</span>
-              <span class="chip">Đa tab</span>
-            </div>
-            <ul>
-              <li><strong>Đập trứng, Quay Bingbing &amp; Mở Gấu</strong> (chọn Chìa thường / Chìa vàng) siêu tốc</li>
-              <li>Chạy nền 100%, không chiếm chuột phím, tích chọn chạy đồng loạt nhiều acc</li>
-              <li>Tích hợp 5 nút mua nhanh: Giỏ trứng, Búa, Vé Bingbing, Chìa gấu thường &amp; vàng</li>
-              <li>Tự động đếm vật phẩm &amp; hiển thị trực quan theo từng cửa sổ game</li>
-              <li>Tự đồng bộ khi Boom Việt cập nhật phiên bản</li>
-            </ul>
-            <div class="plan-actions">
-              <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
-                💬 Liên hệ báo giá — Zalo 0362876794
-              </a>
-              <a class="btn btn-outline" href="https://github.com/CuongMaiVPR/boomauto-release/releases/latest/download/BoomEvent.exe">
-                ⬇ Tải BoomEvent.exe (v2.0.0)
-              </a>
-            </div>
+            <h3>Tự đồng bộ khi Boom Việt update</h3>
+            <p>Tự tải bảng offset mới từ server khi Boom Việt ra phiên bản mới (3.1.8+) và hỗ trợ nút Cập nhật 1 bấm giữ nguyên key &amp; cấu hình.</p>
           </div>
         </div>
       </div>
@@ -538,18 +709,18 @@
     <section id="services">
       <div class="container">
         <div class="sec-head">
-          <h2>Dịch vụ Cày Vàng &amp; Cày Level</h2>
-          <p>Không có thời gian treo máy? Giao tài khoản cho chúng tôi cày hộ nhanh gọn — uy tín — bảo mật tuyệt đối.</p>
+          <h2>Dịch vụ Cày Vàng 5k &amp; Cày Level</h2>
+          <p>Không có thời gian treo máy? Giao tài khoản cho chúng tôi cày hộ nhanh gọn — tốc độ 30M+ / ngày — bảo mật tuyệt đối.</p>
         </div>
         <div class="grid-2">
           <div class="plan featured">
-            <span class="plan-tag">GIÁ TỐT</span>
+            <span class="plan-tag">GIÁ MỚI · CHỈ 5K</span>
             <h3>🪙 Dịch vụ Cày Vàng</h3>
-            <div class="plan-price">6.000đ <span>/ 1 triệu vàng</span></div>
+            <div class="plan-price">5.000đ <span>/ 1 triệu vàng</span></div>
             <p class="plan-desc">Nhận cày vàng số lượng lớn cho mọi tài khoản Boom Việt, tốc độ siêu nhanh.</p>
             <ul>
-              <li>Đơn giá minh bạch: <strong>6k / 1 triệu vàng</strong></li>
-              <li>Tốc độ cày <strong>lên đến 30 triệu vàng / ngày</strong>, bàn giao đúng tiến độ</li>
+              <li>Đơn giá cực tốt: <strong>5.000đ (5k) / 1 triệu vàng</strong></li>
+              <li>Tốc độ farm vàng <strong>30M+ / ngày</strong>, bàn giao đúng tiến độ</li>
               <li>Cam kết bảo mật tài khoản tuyệt đối</li>
               <li>Hỗ trợ cập nhật tiến độ trực tiếp qua Zalo</li>
             </ul>
@@ -566,7 +737,7 @@
             <p class="plan-desc">Nhận cày cấp độ, kéo Exp nhanh theo mốc level bạn mong muốn.</p>
             <ul>
               <li>Hỗ trợ cày mọi mốc Level theo yêu cầu</li>
-              <li>Kết hợp tối ưu Exp + tích lũy thêm vàng trong quá trình cày</li>
+              <li>Kết hợp tối ưu Exp KFG 6 + tích lũy thêm vàng trong quá trình cày</li>
               <li>An toàn, uy tín, bảo mật thông tin tài khoản</li>
               <li>Tư vấn lộ trình &amp; báo giá nhanh trong 1 phút</li>
             </ul>
@@ -584,28 +755,28 @@
       <div class="container">
         <div class="sec-head">
           <h2>Hướng dẫn bắt đầu trong 4 bước</h2>
-          <p>Tải 1 file `.exe` duy nhất, không cần cài Python hay thư viện phức tạp.</p>
+          <p>Chỉ cần tải 1 file <code>.exe</code> duy nhất, không cần cài Python hay thư viện phức tạp.</p>
         </div>
         <div class="steps">
           <div class="card">
             <div class="step-num">1</div>
             <h3>Tải file .exe</h3>
-            <p>Tải bản <strong>Multi</strong> hoặc <strong>Standard</strong> ở phía trên. Đưa file vào thư mục riêng (thêm vào ngoại lệ Windows Defender nếu bị nhận nhầm).</p>
+            <p>Tải <strong>MTCVAuto_Upgrade.exe</strong> (hoặc <strong>BoomLadderAuto_dev.exe</strong>). Đưa vào thư mục riêng và thêm ngoại lệ Windows Defender nếu cần.</p>
           </div>
           <div class="card">
             <div class="step-num">2</div>
             <h3>Đăng nhập &amp; Kích hoạt</h3>
-            <p>Chạy bằng quyền Administrator, nhập Tài khoản/Mật khẩu và Key kích hoạt lần đầu. Tool tự lưu phiên cho những lần mở sau.</p>
+            <p>Chạy bằng quyền Administrator, bấm <strong>Quản lý Key</strong>, đăng nhập gói Đa Chức Năng (hoặc tài khoản cũ Standard/Multi/Boss/Hero).</p>
           </div>
           <div class="card">
             <div class="step-num">3</div>
-            <h3>Mở game &amp; Quét lại</h3>
-            <p>Đăng nhập nhân vật Boom Việt, bấm <strong>Quét lại</strong> và bấm <strong>Xếp gọn (y=0)</strong> để sắp xếp các cửa sổ gọn gàng.</p>
+            <h3>Mở game &amp; Quét cửa sổ</h3>
+            <p>Mở các tab Boom Việt (hoặc dùng ngay tab <strong>Đăng Nhập nhanh</strong>), bấm <strong>Quét lại cửa sổ</strong> để tool nhận toàn bộ nhân vật.</p>
           </div>
           <div class="card">
             <div class="step-num">4</div>
-            <h3>Tích chọn &amp; Chạy</h3>
-            <p>Tích vào các tab cần cày và bấm <strong>Chạy cửa sổ đã tích</strong>. Tool sẽ tự mua đồ, tự tạo phòng KFG 6 và cày Vàng/Exp liên tục.</p>
+            <h3>Chọn chức năng &amp; Chạy</h3>
+            <p>Chọn tab Boss Hero, KFG 6, PangLand 13, BoomEvent hay Giftcode rồi bấm <strong>Bắt đầu</strong>. Bấm <strong>F9</strong> để ẩn tab game chạy ngầm.</p>
           </div>
         </div>
       </div>
@@ -618,24 +789,24 @@
         </div>
         <div class="faq-list">
           <details class="faq" open>
+            <summary>Tôi đang dùng tài khoản cũ (Standard, Multi, Boss, Hero) có dùng được MTCV Auto Upgrade không?</summary>
+            <p><strong>Có!</strong> Hệ thống đã tự động nâng cấp quyền cho toàn bộ tài khoản gói cũ (Standard, Multi, Boss, Hero, Golem) đăng nhập trực tiếp vào <strong>Gói Đa Chức Năng</strong> trên <strong>MTCVAuto_Upgrade.exe</strong> (đầy đủ 7 tính năng, trừ Ladder Dev). Tài khoản BoomEvent và Ladder Dev cũ vẫn giữ nguyên chức năng.</p>
+          </details>
+          <details class="faq">
             <summary>Tôi có thể test thử trước khi mua không?</summary>
-            <p>Có! Chúng tôi có sẵn tài khoản test 20 phút cho cả bản Standard và Multi. Nhắn Zalo <strong>0362876794</strong> để nhận tài khoản test ngay.</p>
+            <p>Có! Nhắn Zalo <strong>0362876794</strong> để nhận tài khoản test trải nghiệm trực tiếp trước khi quyết định mua gói.</p>
           </details>
           <details class="faq">
             <summary>Tool có chạy được trong máy ảo VMware / VPS không?</summary>
-            <p>Có! Bản mới nhất đã tích hợp sẵn kho chứng chỉ SSL (certifi) nên chạy mượt trên cả Windows thật, VMware, VPS và các bản Windows Lite/Ghost.</p>
+            <p>Có! Bản mới nhất đã tích hợp sẵn chứng chỉ SSL (certifi) nên chạy mượt trên cả Windows thật, VMware, VPS và các bản Windows Lite/Ghost.</p>
           </details>
           <details class="faq">
             <summary>Một tài khoản có đăng nhập ở máy khác được không?</summary>
-            <p>Có thể chuyển sang máy khác bất cứ lúc nào. Hệ thống cho phép 1 phiên hoạt động duy nhất tại một thời điểm (khi máy mới đăng nhập, máy cũ sẽ tự đăng xuất).</p>
+            <p>Có thể chuyển sang máy khác bất cứ lúc nào. Hệ thống cho phép 1 phiên hoạt động tại một thời điểm (máy mới đăng nhập thì máy cũ tự đăng xuất; riêng gói BoomEvent không bị đẩy phiên).</p>
           </details>
           <details class="faq">
             <summary>Khi Boom Việt cập nhật phiên bản mới thì sao?</summary>
-            <p>Tool tự động tải bảng offset mới từ server mỗi khi mở lại — bạn chỉ cần tắt mở lại tool mà không cần phải tải lại file `.exe` mới.</p>
-          </details>
-          <details class="faq">
-            <summary>Cần chuẩn bị vật phẩm gì để cày map KFG 6?</summary>
-            <p>Mỗi trận tiêu hao chuẩn 1 Nhân sâm, 1 Khiên thường, 1 Đinh. Chỉ cần trong acc có sẵn vàng, tool sẽ tự mua và tự cài đúng vào 6 ô đầu.</p>
+            <p>Tool tự động đồng bộ bảng offset mới nhất từ server (hiện đã hỗ trợ Boom Việt 3.1.8) — bạn chỉ cần tắt mở lại tool hoặc bấm nút <strong>Cập nhật</strong> ngay trên giao diện.</p>
           </details>
         </div>
       </div>
@@ -644,8 +815,8 @@
     <section>
       <div class="container">
         <div class="cta-box">
-          <h2>Cần tư vấn, nhận acc test hoặc mua key?</h2>
-          <p>Liên hệ trực tiếp qua Zalo để được báo giá tốt nhất và hỗ trợ cài đặt từ A–Z.</p>
+          <h2>Cần mua Key, nhận acc test hoặc đặt cày vàng 5k?</h2>
+          <p>Liên hệ trực tiếp qua Zalo để được kích hoạt nhanh trong 1 phút và hỗ trợ cài đặt từ A–Z.</p>
           <div class="hero-cta" style="margin-bottom:0">
             <a class="btn btn-gold" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
               💬 Nhắn Zalo: 0362876794
@@ -661,7 +832,7 @@
 
   <footer>
     <div class="container">
-      © 2026 <strong>Auto Vàng Exp Boom Việt</strong> · Hỗ trợ Zalo: <a href="https://zalo.me/0362876794" target="_blank" rel="noopener" style="color:var(--primary)">0362876794</a>
+      © 2026 <strong>MTCV Auto · Boom Việt</strong> · Hỗ trợ Zalo: <a href="https://zalo.me/0362876794" target="_blank" rel="noopener" style="color:var(--primary)">0362876794</a>
     </div>
   </footer>
 
@@ -671,11 +842,23 @@
   <div id="toast" class="toast">Đã sao chép số Zalo: 0362876794</div>
 
   <script>
+    function switchPricingTab(tabId, btn) {
+      document.querySelectorAll(".tab-panel").forEach(function (el) {
+        el.classList.remove("active");
+      });
+      document.querySelectorAll(".tab-btn").forEach(function (el) {
+        el.classList.remove("active");
+      });
+      var panel = document.getElementById(tabId);
+      if (panel) panel.classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
     function copyZalo() {
-      navigator.clipboard?.writeText("0362876794").catch(() => {});
-      const t = document.getElementById("toast");
+      navigator.clipboard?.writeText("0362876794").catch(function () {});
+      var t = document.getElementById("toast");
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
+      setTimeout(function () { t.classList.remove("show"); }, 2200);
     }
   </script>
 </body>
