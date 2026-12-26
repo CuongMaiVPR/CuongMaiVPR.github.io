@@ -312,6 +312,43 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* Zalo Group QR Modal */
+    .qr-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .qr-backdrop.open { display: flex; animation: fadeIn .2s ease; }
+    .qr-modal {
+      position: relative; width: 100%; max-width: 420px;
+      background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 22px; padding: 26px 24px 22px; text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .qr-close {
+      position: absolute; top: 12px; right: 12px;
+      width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06); color: var(--muted);
+      font-size: 1.1rem; cursor: pointer; display: grid; place-items: center;
+    }
+    .qr-close:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+    .qr-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0b1120;
+      margin-bottom: 10px;
+    }
+    .qr-modal h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; color: #f8fafc; }
+    .qr-modal p { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 14px; line-height: 1.5; }
+    .qr-img-wrap {
+      background: #fff; border-radius: 16px; padding: 10px;
+      display: inline-block; margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+    }
+    .qr-img-wrap img { display: block; width: 230px; height: auto; border-radius: 10px; }
+    .qr-actions { display: flex; flex-direction: column; gap: 8px; }
+
     @media (max-width: 880px) {
       .nav-links { display: none; }
       .grid-3, .tier-grid { grid-template-columns: 1fr; }
@@ -836,10 +873,30 @@
     </div>
   </footer>
 
-  <a class="zalo-float" href="https://zalo.me/0362876794" target="_blank" rel="noopener">
-    💬 Zalo 0362876794
+  <a class="zalo-float" href="https://zalo.me/g/birdxv3ekisoparhcy20" target="_blank" rel="noopener" onclick="openQrModal(event)">
+    🎁 Nhóm Zalo (+1 ngày)
   </a>
   <div id="toast" class="toast">Đã sao chép số Zalo: 0362876794</div>
+
+  <div id="qrModal" class="qr-backdrop" onclick="if(event.target===this) closeQrModal()">
+    <div class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+      <button class="qr-close" type="button" onclick="closeQrModal()" aria-label="Đóng">✕</button>
+      <div class="qr-pill">🎁 ƯU ĐÃI ĐỘC QUYỀN · +1 NGÀY</div>
+      <h3 id="qrTitle">Tham Gia Nhóm Zalo CSKH Boom</h3>
+      <p>Quý khách tham gia nhóm zalo để <strong>giảm sâu giá</strong> và <strong>+1 ngày thời gian dùng tool</strong>!</p>
+      <div class="qr-img-wrap">
+        <img src="zalo-group-qr.png" alt="Mã QR Nhóm Zalo CSKH Boom" />
+      </div>
+      <div class="qr-actions">
+        <a class="btn btn-primary" href="https://zalo.me/g/birdxv3ekisoparhcy20" target="_blank" rel="noopener">
+          💬 Vào Nhóm Zalo Ngay
+        </a>
+        <button class="btn btn-outline btn-sm" type="button" onclick="closeQrModal()">
+          Đóng thông báo
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
     function switchPricingTab(tabId, btn) {
@@ -854,12 +911,32 @@
       if (btn) btn.classList.add("active");
     }
 
+    function openQrModal(ev) {
+      if (ev) ev.preventDefault();
+      var m = document.getElementById("qrModal");
+      if (m) m.classList.add("open");
+    }
+
+    function closeQrModal() {
+      var m = document.getElementById("qrModal");
+      if (m) m.classList.remove("open");
+      try { sessionStorage.setItem("mtcv_qr_seen", "1"); } catch (e) {}
+    }
+
     function copyZalo() {
       navigator.clipboard?.writeText("0362876794").catch(function () {});
       var t = document.getElementById("toast");
       t.classList.add("show");
       setTimeout(function () { t.classList.remove("show"); }, 2200);
     }
+
+    window.addEventListener("load", function () {
+      try {
+        if (!sessionStorage.getItem("mtcv_qr_seen")) {
+          setTimeout(function () { openQrModal(); }, 600);
+        }
+      } catch (e) {}
+    });
   </script>
 </body>
 </html>
